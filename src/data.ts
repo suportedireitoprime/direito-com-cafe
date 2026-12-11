@@ -1,3 +1,4 @@
+import { extraEpisodes } from './extraEpisodes';
 import type { Episode, GlossaryTerm, Track } from './types';
 
 type EpisodeSeed = Omit<Episode, 'trackId' | 'level'> & { level?: Episode['level'] };
@@ -10,7 +11,7 @@ function episodes(trackId: string, seeds: EpisodeSeed[]): Episode[] {
   }));
 }
 
-export const tracks: Track[] = [
+const baseTracks: Omit<Track, 'description' | 'learn'>[] = [
   {
     id: 'compras',
     icon: '🛍',
@@ -385,6 +386,46 @@ export const tracks: Track[] = [
     ]),
   },
 ];
+
+
+const trackInfo: Record<string, { description: string; learn: string[] }> = {
+  compras: {
+    description:
+      'Do arrependimento da compra online à propaganda enganosa, esta trilha ensina você a comprar sem medo e a reclamar com a lei do seu lado, na ordem em que os problemas aparecem na vida real.',
+    learn: ['Desistir de compra online no prazo certo', 'Exigir conserto, troca ou reembolso', 'Reconhecer cobrança indevida e propaganda enganosa', 'Guardar a prova que decide a reclamação'],
+  },
+  trabalho: {
+    description:
+      'Registro, férias, hora extra, FGTS, aviso prévio e demissão explicados como conversa, para você saber exatamente o que a empresa deve e o que você deve, sem depender de boato de corredor.',
+    learn: ['Calcular o que entra na rescisão', 'Entender férias, aviso prévio e hora extra', 'Conferir registro e depósitos do FGTS', 'Reconhecer assédio moral e se proteger'],
+  },
+  casa: {
+    description:
+      'Aluguel, condomínio, vizinho, fiador, despejo e imóvel na planta. A trilha da casa organiza o que é obrigação de quem, antes que o problema vire processo.',
+    learn: ['Negociar reajuste e taxa de condomínio', 'Lidar com barulho e vizinhança', 'Entender fiança, despejo e benfeitorias', 'Proteger a compra do imóvel próprio'],
+  },
+  familia: {
+    description:
+      'Pensão, guarda, herança, união estável, divórcio e inventário com linguagem humana e base legal, porque família merece clareza justamente nos momentos mais difíceis.',
+    learn: ['Entender pensão sem mito de percentual fixo', 'Diferenciar guarda compartilhada de divisão de tempo', 'Organizar herança, testamento e inventário', 'Proteger a criança em qualquer cenário'],
+  },
+  dinheiro: {
+    description:
+      'Cartão, empréstimo, negativação, golpe do Pix e superendividamento. Aqui você aprende a ler o custo real do dinheiro e a sair de armadilha financeira com método.',
+    learn: ['Limpar o nome e contestar cobrança', 'Entender juros do cartão e custo efetivo total', 'Reagir rápido a golpe e desconto indevido', 'Renegociar dívida preservando o mínimo para viver'],
+  },
+  'rua-internet': {
+    description:
+      'Trânsito, foto na internet, ofensa em rede social, abordagem policial, dados pessoais e golpe eletrônico. O Direito da rua e da tela, explicado para o dia a dia.',
+    learn: ['Contestar multa dentro do prazo', 'Proteger imagem, honra e dados pessoais', 'Entender prisão, notícia e legítima defesa', 'Preservar prova de golpe e ofensa digital'],
+  },
+};
+
+export const tracks: Track[] = baseTracks.map((track) => ({
+  ...track,
+  ...trackInfo[track.id],
+  episodes: [...track.episodes, ...episodes(track.id, extraEpisodes[track.id] ?? [])],
+}));
 
 export const cafeDoDia: Episode = tracks[0].episodes[0];
 

@@ -21,6 +21,8 @@ export interface Track {
   icon: string;
   title: string;
   subtitle: string;
+  description: string;
+  learn: string[];
   color: string;
   soft: string;
   episodes: Episode[];

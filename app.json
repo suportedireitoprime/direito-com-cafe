@@ -1,1 +1,40 @@
-{"expo":{"android":{"adaptiveIcon":{"backgroundColor":"#FFF7EC","foregroundImage":"./assets/icon.png"},"package":"br.com.direitocomcafe.app"},"experiments":{"baseUrl":"/direito-com-cafe"},"icon":"./assets/icon.png","ios":{"bundleIdentifier":"br.com.direitocomcafe.app","supportsTablet":true},"name":"Direito com Café","newArchEnabled":true,"orientation":"portrait","scheme":"direitocomcafe","slug":"direito-com-cafe","splash":{"backgroundColor":"#FFF7EC","image":"./assets/icon.png","resizeMode":"contain"},"userInterfaceStyle":"light","version":"1.0.0","web":{"bundler":"metro","favicon":"./assets/icon.png","output":"single"}}}
+{
+  "expo": {
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFF7EC",
+        "foregroundImage": "./assets/icon.png"
+      },
+      "package": "br.com.direitocomcafe.app"
+    },
+    "experiments": {
+      "baseUrl": "/direito-com-cafe"
+    },
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "br.com.direitocomcafe.app",
+      "supportsTablet": true
+    },
+    "name": "Direito com Café",
+    "newArchEnabled": true,
+    "orientation": "portrait",
+    "scheme": "direitocomcafe",
+    "slug": "direito-com-cafe",
+    "splash": {
+      "backgroundColor": "#FFF7EC",
+      "image": "./assets/icon.png",
+      "resizeMode": "contain"
+    },
+    "userInterfaceStyle": "light",
+    "version": "1.0.0",
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/icon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-audio",
+      "expo-asset"
+    ]
+  }
+}
